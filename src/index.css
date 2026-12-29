@@ -1,24 +1,55 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #0d1117;
-  --color-surface: #161b22;
-  --color-line: #30363d;
-  --color-ink: #e6edf3;
-  --color-muted: #8b949e;
+  --color-canvas: #09090d;
+  --color-surface: #13131b;
+  --color-card: #13131b;
+  --color-secondary: #1c1c27;
+  --color-line: #2a2a38;
+  --color-ink: #f4f4f8;
+  --color-foreground: #f4f4f8;
+  --color-muted: #9898a8;
+  --color-muted-foreground: #9898a8;
   --color-accent: #a371f7;
   --color-primary: #a371f7;
+  --color-primary-foreground: #09090d;
+
+  --shadow-glow: 0 0 18px rgba(163, 113, 247, 0.55);
 
   --animate-float: float 3s ease-in-out infinite;
+  --animate-rise: rise 0.6s ease-out both;
 
   @keyframes float {
     0%,
     100% {
       transform: translateY(0);
     }
-
     50% {
       transform: translateY(-8px);
     }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(163, 113, 247, 0.14), transparent 45%),
+      radial-gradient(circle at 85% 55%, rgba(163, 113, 247, 0.07), transparent 40%);
   }
 }

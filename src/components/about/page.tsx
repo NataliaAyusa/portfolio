@@ -1,107 +1,152 @@
- import { Brain, Moon, Database } from 'lucide-react'
+import { Brain, Coffee, Database, Hand, Moon } from 'lucide-react'
 
- function MateIcon(props: React.SVGProps<SVGSVGElement>) {
+function HexagonBadge({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
+    <div
+      className={`relative flex items-center justify-center ${className}`}
+      aria-hidden="true"
     >
-      {/* Cuerpo del mate (forma de calabaza redonda con base plana) */}
-      <path d="M6 10H18V12C18 16.5 15.3 20 12 20C8.7 20 6 16.5 6 12V10Z" />
-      {/* Virola superior / Borde */}
-      <path d="M5 10H19C19 8.5 17.5 7.5 16 7.5H8C6.5 7.5 5 8.5 5 10Z" />
-      {/* Línea de brillo en el costado */}
-      <path d="M8 13C8 14.5 9 16 10 16.5" />
-      {/* Bombilla completamente recta hacia arriba */}
-      <path d="M13 9.5L16 0.5" />
-    </svg>
+      <svg viewBox="0 0 100 100" className="h-full w-full">
+        <polygon
+          points="50,4 93,27 93,73 50,96 7,73 7,27"
+          fill="rgba(163, 113, 247, 0.14)"
+          stroke="rgba(163, 113, 247, 0.55)"
+          strokeWidth="4"
+        />
+      </svg>
+      <div className="relative z-10 flex items-center justify-center">{children}</div>
+    </div>
   )
 }
 
-const traits = [
-  { 
-    Icon: Brain, 
-    label: 'Rasgo', 
-    value: 'Especialista en commit definitivo'
-  },
-  { 
-    Icon: MateIcon, // ¡Aquí usas tu propio icono de mate morado!
-    label: 'Rasgo', 
-    value: 'Adicta al Mate' 
-  },
-  { 
-    Icon: Moon, 
-    label: 'Rasgo', 
-    value: 'Ave Nocturna' 
-  },
-]
-
 export function AboutSection() {
   return (
-    <section id="acerca" className="px-4 py-24">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="text-3xl font-bold text-white mb-6">Acerca de mí</h2>
+    <section id="about" className="px-4 py-20">
+      <style>{`
+        @keyframes wave-hand {
+          0%, 100% { transform: rotate(0deg); }
+          15% { transform: rotate(18deg); }
+          30% { transform: rotate(-10deg); }
+          45% { transform: rotate(16deg); }
+          60% { transform: rotate(-6deg); }
+          75% { transform: rotate(0deg); }
+        }
+        @keyframes card-enter {
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-wave-hand {
+          transform-origin: 70% 80%;
+          animation: wave-hand 3s ease-in-out infinite;
+        }
+        .animate-card-enter {
+          animation: card-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+      `}</style>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-5">
-          <div className="rounded-3xl border border-foreground/10 bg-card p-6 md:col-span-3 md:p-8">
-            <h3 className="font-heading text-xl font-semibold">Biografía</h3>
-            <div className="mt-4 flex flex-col gap-4 leading-relaxed text-muted-foreground">
-              <p className="text-pretty">
-                Hola, soy Natalia, Técnica en Desarrollo y Calidad de Software. 
-              </p>
-              <p className="text-pretty">
-                Me apasiona entender cómo funciona el software desde sus cimientos y asegurar que cada línea de código tenga un propósito. Aunque mi mira actual está puesta en el mundo de los datos y el análisis, mi formación técnica me permite abordar los problemas de forma integral. Busco sumarme a un equipo donde pueda aportar mi experiencia en calidad y desarrollo, seguir aprendiendo y crecer profesionalmente.
-              </p>
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
+          Acerca de mí
+        </h2>
+
+        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-12">
+          {/* TEXTO PRINCIPAL CON SALUDO ANIMADO */}
+          <div className="animate-card-enter group flex flex-col justify-center rounded-3xl border border-primary/25 bg-card/85 p-6 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-[0_10px_28px_rgba(163,113,247,0.16)] sm:p-8 lg:col-span-7">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex size-9 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-105">
+                <Hand className="size-5 animate-wave-hand" aria-hidden="true" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+                ¡Hola! Soy Natalia
+              </h3>
             </div>
+
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+Desarrolladora web. Armo aplicaciones y me gusta entender 
+cómo funcionan desde adentro. Trabajo 
+en todo el proceso, desde la interfaz hasta la lógica del servidor y 
+la gestión de datos, sin perder de vista la calidad del software.
+            </p>
+
+            
           </div>
 
-          <div className="flex flex-col gap-4 md:col-span-2">
-            <div className="rounded-3xl border border-primary/40 bg-primary/10 p-6">
-              <div className="flex items-center gap-2 text-primary">
-                <Database aria-hidden="true" className="size-5"/>
-                <p className="text-sm font-bold uppercase tracking-widest">Aspiración</p>
-              </div>
-              <p className="mt-2 font-heading text-xl font-semibold text-balance">
-                Dominar el universo de los datos
-              </p>
-              <div className="mt-4 flex gap-1" aria-label="Progreso: nivel 3 de 4">
-                {[0, 1, 2, 3].map((i) => (
-                  <span
-                    key={i}
-                    className={
-                      i < 2
-                        ? 'h-2 flex-1 rounded-full bg-primary shadow-glow'
-                        : 'h-2 flex-1 rounded-full bg-foreground/10'
-                    }
-                  />
-                ))}
+          {/* COLUMNA DERECHA: RASGOS + HEXÁGONO CON RASGO DE BONIFICACIÓN */}
+          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+            <div className="animate-card-enter group flex items-center gap-3.5 rounded-2xl border border-primary/20 bg-card/85 p-4 backdrop-blur-md transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-card">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
+                <Brain className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                  RASGO
+                </p>
+                <p className="mt-0.5 font-heading text-base font-bold text-foreground">
+                  Especialista en commit definitivo
+                </p>
               </div>
             </div>
 
-            <ul className="flex flex-col gap-3">
-              {traits.map(({ Icon, label, value }) => (
-                <li
-                  key={value}
-                  className="flex items-center gap-3 rounded-2xl border border-foreground/10 bg-card p-4 transition-colors hover:border-primary/50"
-                >
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                      {label}
-                    </p>
-                    <p className="font-heading font-semibold">{value}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="animate-card-enter group flex items-center gap-3.5 rounded-2xl border border-primary/20 bg-card/85 p-4 backdrop-blur-md transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-card">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary transition-transform duration-200 group-hover:rotate-6 group-hover:scale-110">
+                <Coffee className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                  RASGO
+                </p>
+                <p className="mt-0.5 font-heading text-base font-bold text-foreground">
+                  Adicta a las infusiones
+                </p>
+              </div>
+            </div>
+
+            <div className="animate-card-enter group flex items-center gap-3.5 rounded-2xl border border-primary/20 bg-card/85 p-4 backdrop-blur-md transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-card">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-110">
+                <Moon className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                  RASGO
+                </p>
+                <p className="mt-0.5 font-heading text-base font-bold text-foreground">
+                  Ave Nocturna
+                </p>
+              </div>
+            </div>
+
+            {/* HEXÁGONO + BONIFICACIÓN SECUNDARIA (DATOS) */}
+            <div className="animate-card-enter group flex items-center gap-4 rounded-2xl border border-primary/35 bg-primary/10 p-4 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/65 hover:shadow-[0_10px_28px_rgba(163,113,247,0.2)]">
+              <div className="relative shrink-0">
+                <HexagonBadge className="size-14 text-primary transition-transform duration-200 group-hover:scale-105">
+                  <Database className="size-5 text-primary" aria-hidden="true" />
+                </HexagonBadge>
+                <span className="absolute -right-2 -top-1.5 rounded-full border border-primary/50 bg-[#1a152c] px-2 py-0.5 text-[10px] font-bold text-primary">
+                  Bonus
+                </span>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+                  CAMINO PARALELO · DATOS
+                </p>
+                <p className="mt-0.5 font-heading text-sm font-bold text-foreground sm:text-base">
+                  Explorando SQL y datos en paralelo
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

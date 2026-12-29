@@ -5,6 +5,7 @@ const sections = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#about', label: 'Acerca de' },
   { href: '#habilidades', label: 'Habilidades' },
+  { href: '#contacto', label: 'Contacto' },
 ];
 
 export function Navbar() {
@@ -19,10 +20,10 @@ export function Navbar() {
         {/* Logo / Nombre con enlace al inicio */}
         <a
           href="#inicio"
-          className="flex items-center gap-2 rounded-full px-2 py-1 text-lg font-semibold text-white hover:text-[var(--color-accent)] transition-colors"
+          className="flex items-center gap-2 rounded-full px-2 py-1 text-lg font-semibold text-white transition-colors hover:text-[var(--color-accent)]"
           onClick={() => setOpen(false)}
         >
-          <span>Natalia Ayusa Gramajo</span>
+          <span>natalia.dev</span>
         </a>
 
         {/* Enlaces de navegación en pantallas medianas y grandes */}
@@ -66,7 +67,7 @@ export function Navbar() {
       <div
         id="menu-movil"
         className={`mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-black/90 backdrop-blur-xl transition-all duration-300 md:hidden ${
-          open ? 'max-h-80 opacity-100 p-3' : 'pointer-events-none max-h-0 border-transparent opacity-0 p-0'
+          open ? 'max-h-96 opacity-100 p-3' : 'pointer-events-none max-h-0 border-transparent opacity-0 p-0'
         }`}
       >
         <ul className="flex flex-col gap-1">
